@@ -1,0 +1,52 @@
+# Dataset Configuration
+dataset:
+  path: "/content/drive/MyDrive/RDD2022"
+  train_split: "train/images"
+  val_split: "val/images"
+  test_split: "test/images"
+
+# Model Configuration
+model:
+  architecture: "yolov8m.pt"
+
+# Training Configuration
+training:
+  epochs: 100
+  image_size: 1280
+  batch_size: 8
+  device: 0 # 0 for GPU, 'cpu' for CPU
+  optimizer: "AdamW"
+  learning_rate: 0.001
+  final_lr_ratio: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  patience: 20
+  workers: 4
+
+# Data Augmentation
+augmentation:
+  enabled: true
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 10
+  translate: 0.1
+  scale: 0.5
+  flipud: 0.5
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.1
+
+# Inference Configuration
+inference:
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  tta: true # Test Time Augmentation
+
+# Output Configuration
+output:
+  results_dir: "./results"
+  experiment_name: "rdd2022_yolov8m"
+  save_plots: true
+  save_predictions: true

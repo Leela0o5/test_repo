@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+results/
+predictions/
+data.yaml
+*.zip
+.DS_Store
+.venv/
